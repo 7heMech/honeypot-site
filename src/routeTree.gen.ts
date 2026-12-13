@@ -17,6 +17,7 @@ import { Route as BlogDiscordAccountHackedRecoveryRouteImport } from './app/blog
 import { Route as BlogHowDiscordSpamDetectionWorksRouteImport } from './app/blog/how-discord-spam-detection-works'
 import { Route as BlogHowHoneypotSystemsWorkRouteImport } from './app/blog/how-honeypot-systems-work'
 import { Route as BlogWhatIsAHoneypotRouteImport } from './app/blog/what-is-a-honeypot'
+import { Route as BlogWhyIWontWriteAComparisonPageRouteImport } from './app/blog/why-i-wont-write-a-comparison-page'
 import { Route as BlogWhyImNotWorriedAboutSpamBotsGettingSmarterRouteImport } from './app/blog/why-im-not-worried-about-spam-bots-getting-smarter'
 import { Route as DocsIndexRouteImport } from './app/docs/index'
 import { Route as DocsCommandsRouteImport } from './app/docs/commands'
@@ -73,6 +74,12 @@ const BlogWhatIsAHoneypotRoute = BlogWhatIsAHoneypotRouteImport.update({
   path: '/blog/what-is-a-honeypot',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogWhyIWontWriteAComparisonPageRoute =
+  BlogWhyIWontWriteAComparisonPageRouteImport.update({
+    id: '/blog/why-i-wont-write-a-comparison-page',
+    path: '/blog/why-i-wont-write-a-comparison-page',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogWhyImNotWorriedAboutSpamBotsGettingSmarterRoute =
   BlogWhyImNotWorriedAboutSpamBotsGettingSmarterRouteImport.update({
     id: '/blog/why-im-not-worried-about-spam-bots-getting-smarter',
@@ -143,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/blog/how-discord-spam-detection-works': typeof BlogHowDiscordSpamDetectionWorksRoute
   '/blog/how-honeypot-systems-work': typeof BlogHowHoneypotSystemsWorkRoute
   '/blog/what-is-a-honeypot': typeof BlogWhatIsAHoneypotRoute
+  '/blog/why-i-wont-write-a-comparison-page': typeof BlogWhyIWontWriteAComparisonPageRoute
   '/blog/why-im-not-worried-about-spam-bots-getting-smarter': typeof BlogWhyImNotWorriedAboutSpamBotsGettingSmarterRoute
   '/docs/commands': typeof DocsCommandsRoute
   '/docs/configuration': typeof DocsConfigurationRoute
@@ -165,6 +173,7 @@ export interface FileRoutesByTo {
   '/blog/how-discord-spam-detection-works': typeof BlogHowDiscordSpamDetectionWorksRoute
   '/blog/how-honeypot-systems-work': typeof BlogHowHoneypotSystemsWorkRoute
   '/blog/what-is-a-honeypot': typeof BlogWhatIsAHoneypotRoute
+  '/blog/why-i-wont-write-a-comparison-page': typeof BlogWhyIWontWriteAComparisonPageRoute
   '/blog/why-im-not-worried-about-spam-bots-getting-smarter': typeof BlogWhyImNotWorriedAboutSpamBotsGettingSmarterRoute
   '/docs/commands': typeof DocsCommandsRoute
   '/docs/configuration': typeof DocsConfigurationRoute
@@ -188,6 +197,7 @@ export interface FileRoutesById {
   '/blog/how-discord-spam-detection-works': typeof BlogHowDiscordSpamDetectionWorksRoute
   '/blog/how-honeypot-systems-work': typeof BlogHowHoneypotSystemsWorkRoute
   '/blog/what-is-a-honeypot': typeof BlogWhatIsAHoneypotRoute
+  '/blog/why-i-wont-write-a-comparison-page': typeof BlogWhyIWontWriteAComparisonPageRoute
   '/blog/why-im-not-worried-about-spam-bots-getting-smarter': typeof BlogWhyImNotWorriedAboutSpamBotsGettingSmarterRoute
   '/docs/commands': typeof DocsCommandsRoute
   '/docs/configuration': typeof DocsConfigurationRoute
@@ -212,6 +222,7 @@ export interface FileRouteTypes {
     | '/blog/how-discord-spam-detection-works'
     | '/blog/how-honeypot-systems-work'
     | '/blog/what-is-a-honeypot'
+    | '/blog/why-i-wont-write-a-comparison-page'
     | '/blog/why-im-not-worried-about-spam-bots-getting-smarter'
     | '/docs/commands'
     | '/docs/configuration'
@@ -234,6 +245,7 @@ export interface FileRouteTypes {
     | '/blog/how-discord-spam-detection-works'
     | '/blog/how-honeypot-systems-work'
     | '/blog/what-is-a-honeypot'
+    | '/blog/why-i-wont-write-a-comparison-page'
     | '/blog/why-im-not-worried-about-spam-bots-getting-smarter'
     | '/docs/commands'
     | '/docs/configuration'
@@ -256,6 +268,7 @@ export interface FileRouteTypes {
     | '/blog/how-discord-spam-detection-works'
     | '/blog/how-honeypot-systems-work'
     | '/blog/what-is-a-honeypot'
+    | '/blog/why-i-wont-write-a-comparison-page'
     | '/blog/why-im-not-worried-about-spam-bots-getting-smarter'
     | '/docs/commands'
     | '/docs/configuration'
@@ -279,6 +292,7 @@ export interface RootRouteChildren {
   BlogHowDiscordSpamDetectionWorksRoute: typeof BlogHowDiscordSpamDetectionWorksRoute
   BlogHowHoneypotSystemsWorkRoute: typeof BlogHowHoneypotSystemsWorkRoute
   BlogWhatIsAHoneypotRoute: typeof BlogWhatIsAHoneypotRoute
+  BlogWhyIWontWriteAComparisonPageRoute: typeof BlogWhyIWontWriteAComparisonPageRoute
   BlogWhyImNotWorriedAboutSpamBotsGettingSmarterRoute: typeof BlogWhyImNotWorriedAboutSpamBotsGettingSmarterRoute
   DocsCommandsRoute: typeof DocsCommandsRoute
   DocsConfigurationRoute: typeof DocsConfigurationRoute
@@ -350,6 +364,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/what-is-a-honeypot'
       fullPath: '/blog/what-is-a-honeypot'
       preLoaderRoute: typeof BlogWhatIsAHoneypotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/why-i-wont-write-a-comparison-page': {
+      id: '/blog/why-i-wont-write-a-comparison-page'
+      path: '/blog/why-i-wont-write-a-comparison-page'
+      fullPath: '/blog/why-i-wont-write-a-comparison-page'
+      preLoaderRoute: typeof BlogWhyIWontWriteAComparisonPageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/why-im-not-worried-about-spam-bots-getting-smarter': {
@@ -447,6 +468,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogHowDiscordSpamDetectionWorksRoute: BlogHowDiscordSpamDetectionWorksRoute,
   BlogHowHoneypotSystemsWorkRoute: BlogHowHoneypotSystemsWorkRoute,
   BlogWhatIsAHoneypotRoute: BlogWhatIsAHoneypotRoute,
+  BlogWhyIWontWriteAComparisonPageRoute: BlogWhyIWontWriteAComparisonPageRoute,
   BlogWhyImNotWorriedAboutSpamBotsGettingSmarterRoute:
     BlogWhyImNotWorriedAboutSpamBotsGettingSmarterRoute,
   DocsCommandsRoute: DocsCommandsRoute,

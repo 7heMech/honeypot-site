@@ -69,7 +69,7 @@ function RouteComponent() {
           Yes. Any channel in the server works as long as the bot has Ban Members permission.
         </DocsFaqItem>
         <DocsFaqItem question="Why isn&apos;t my channel showing up?">
-          Only normal text channels are supported because they have the highest odds of being spammed in.
+          Only normal text & voice channels are supported because they have the highest odds of being spammed in.
         </DocsFaqItem>
         <DocsFaqItem question="Where are actions logged?">
           To an admin channel you choose. Configure where errors and logs are sent with <DocsInlineCode>/honeypot</DocsInlineCode>.

@@ -6,7 +6,13 @@ export type BlogSection = {
 
 export type BlogPostMeta = {
   slug: string
-  path: '/blog/what-is-a-honeypot' | '/blog/how-honeypot-systems-work' | '/blog/discord-account-hacked-recovery' | '/blog/why-im-not-worried-about-spam-bots-getting-smarter' | '/blog/how-discord-spam-detection-works'
+  path:
+    | '/blog/what-is-a-honeypot'
+    | '/blog/how-honeypot-systems-work'
+    | '/blog/discord-account-hacked-recovery'
+    | '/blog/why-im-not-worried-about-spam-bots-getting-smarter'
+    | '/blog/how-discord-spam-detection-works'
+    | '/blog/why-i-wont-write-a-comparison-page'
   title: string
   description: string
   category: string
@@ -166,6 +172,44 @@ const metaRegistry = ([
       { id: 'ai-and-machine-learning-can-we-understand-what-this-is', title: '8. AI and machine learning: can we understand what this is?' },
       { id: 'why-you-probably-want-several-at-once', title: 'Why you probably want several at once' },
       { id: 'there-is-no-single-fix', title: 'There is no single fix' },
+    ],
+  },
+  {
+    slug: 'why-i-wont-write-a-comparison-page',
+    path: '/blog/why-i-wont-write-a-comparison-page',
+    title: "Why I Won't Write a Comparison Page",
+    description:
+      "A comparison looks like a measurement. It's really an argument. Here's why I won't make one for Honeypot, and how to read the ones other people make.",
+    category: 'Opinion',
+    date: 'December 13, 2026',
+    dateCanonical: '2026-12-13',
+    readTime: '12 min read',
+    sections: [
+      { id: 'a-comparison-is-a-chain-of-choices', title: 'A comparison is a chain of choices' },
+      { id: 'nobody-is-checking', title: 'Nobody is checking' },
+      {
+        id: 'where-the-lean-hides',
+        title: 'Where the lean hides',
+        children: [
+          { id: 'in-the-table', title: 'In the table' },
+          { id: 'in-the-overall-row', title: 'In the overall row' },
+          { id: 'in-the-writing', title: 'In the writing' },
+          { id: 'in-the-numbers', title: 'In the numbers' },
+          { id: 'in-what-was-tested', title: 'In what was tested' },
+          { id: 'in-what-ai-reads', title: 'In what AI reads' },
+        ],
+      },
+      { id: 'reading-one-without-doing-homework', title: 'Reading one without doing homework' },
+      {
+        id: 'why-i-wont-write-one',
+        title: "Why I won't write one",
+        children: [
+          { id: 'i-know-where-i-would-lean', title: 'I know where I would lean' },
+          { id: 'a-fair-one-needs-research-i-cant-honestly-do', title: "A fair one needs research I can't honestly do" },
+          { id: 'its-apples-to-corn-on-the-cob', title: "It's apples to corn on the cob" },
+          { id: 'so-how-should-you-judge-honeypot', title: 'So how should you judge Honeypot?' },
+        ],
+      },
     ],
   },
 ] satisfies BlogPostMeta[]).reverse();
