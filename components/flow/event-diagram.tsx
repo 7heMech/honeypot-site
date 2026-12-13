@@ -69,7 +69,7 @@ function endNote(hint: string) {
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <h2 className="border-b border-border pb-3 text-xl font-semibold font-heading text-foreground sm:text-2xl">
+    <h2 className="border-b border-border pb-3 text-xl font-semibold text-foreground sm:text-2xl">
       {children}
     </h2>
   )
@@ -102,7 +102,7 @@ function ScrollRow({
 function FlowNotes({ children }: { children: ReactNode }) {
   return (
     <div className="-mt-5 max-w-3xl rounded-lg border border-border bg-secondary/20 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-      <p className="mb-1.5 font-semibold uppercase tracking-[0.12em] text-foreground/70">
+      <p className="mb-1.5 text-xs font-semibold text-foreground/70">
         Good to know
       </p>
       <ul className="list-disc space-y-1.5 pl-4 marker:text-muted-foreground/60">
@@ -147,14 +147,14 @@ function FlowLegend({ activeId }: { activeId: string }) {
 
   return (
     <aside className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
-      <div className="max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl border border-border bg-[#12151a] px-4 pb-4 pt-2">
+      <div className="max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl border border-border bg-card px-4 pb-4 pt-2">
         <nav aria-label="Event flow diagrams" className="mt-1 flex flex-col gap-3">
           {flowGroups.map((group) => (
             <div key={group.id}>
               <a
                 href={`#${group.id}`}
                 onClick={(event) => jumpTo(event, group.id)}
-                className="block py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
+                className="block py-1 text-xs font-semibold text-foreground/70 transition-colors hover:text-foreground"
               >
                 {group.label}
               </a>
@@ -171,8 +171,8 @@ function FlowLegend({ activeId }: { activeId: string }) {
                       className={cn(
                         'flex items-center rounded-md px-2.5 py-2 text-sm transition-colors',
                         active
-                          ? 'bg-primary/[0.07] text-foreground'
-                          : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground',
+                          ? 'bg-primary/10 font-medium text-primary'
+                          : 'text-muted-foreground hover:bg-surface-hover hover:text-foreground',
                       )}
                     >
                       <span className="truncate">{flow.title}</span>
@@ -185,7 +185,7 @@ function FlowLegend({ activeId }: { activeId: string }) {
         </nav>
 
         <div className="mt-4 border-t border-border pt-4">
-          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="mb-2.5 text-xs font-semibold text-foreground/70">
             Key
           </p>
           <ul className="space-y-2">

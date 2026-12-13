@@ -18,7 +18,7 @@ function RouteComponent() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+      <main id="main-content" className="container mx-auto px-4 py-10 sm:py-12 lg:py-16">
         <EventDiagramsPage />
       </main>
       <Footer />

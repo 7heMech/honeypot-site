@@ -7,8 +7,6 @@ import {
   DocsLink,
   DocsP,
   DocsSection,
-  DocsStep,
-  DocsStepList,
   DocsSubheading,
   DocsUl,
   DocsLi,
@@ -33,11 +31,11 @@ function RouteComponent() {
     <BlogPostLayout meta={meta}>
       <DocsP>
         If you're reading this because you're already locked out, jump straight to{' '}
-        <a href="#what-to-do-right-now-if-youve-been-hacked" className="text-amber-500 hover:underline">What to do right now</a>.
+        <a href="#what-to-do-right-now-if-youve-been-hacked" className="text-primary hover:underline">What to do right now</a>.
         If you're here because you want to avoid ever needing that section, skip to{' '}
-        <a href="#how-discord-accounts-actually-get-hacked" className="text-amber-500 hover:underline">How Discord accounts actually get hacked</a>{' '}
+        <a href="#how-discord-accounts-actually-get-hacked" className="text-primary hover:underline">How Discord accounts actually get hacked</a>{' '}
         and then{' '}
-        <a href="#locking-your-account-down-for-good" className="text-amber-500 hover:underline">Locking your account down for good</a>.
+        <a href="#locking-your-account-down-for-good" className="text-primary hover:underline">Locking your account down for good</a>.
       </DocsP>
 
       <DocsP>
@@ -230,7 +228,7 @@ function RouteComponent() {
           <DocsChecklistItem>A standing rule: never run files sent unprompted, never scan QR codes you didn't generate yourself</DocsChecklistItem>
         </DocsChecklist>
 
-        <hr className="mb-6 border-white/10" />
+        <hr className="mb-6 border-border" />
         <DocsP>
           <em>
             Sources and further reading:{' '}

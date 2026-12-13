@@ -6,7 +6,6 @@ import {
   DocsInlineCode,
   DocsLearnMore,
   DocsLink,
-  DocsP,
   DocsSection,
   DocsTitle,
 } from '@/components/docs/markdown'

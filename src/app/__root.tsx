@@ -34,6 +34,8 @@ export const Route = createRootRoute({
       },
       { property: 'og:image', content: `${APP_URL}/honeypot.png` },
       { name: 'application-name', content: 'Honeypot' },
+      { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#171717' },
+      { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#faf9f6' },
     ],
     links: [
       // {

@@ -1,7 +1,6 @@
 import DocsLayout from '@/components/docs/layout'
 import { createFileRoute } from '@tanstack/react-router'
 import {
-  DocsBadge,
   DocsCallout,
   DocsCodeBlock,
   DocsInlineCode,

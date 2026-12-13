@@ -13,7 +13,6 @@ import {
 import { abbreviateNumber, formatNumber } from "@/lib/stats-format";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-
 export function LiveStatsChart({ data }: {
   data?: {
     date: string;
@@ -29,15 +28,15 @@ export function LiveStatsChart({ data }: {
       <LineChart data={data} >
         <CartesianGrid
           strokeDasharray="3 3"
-          stroke="rgba(255,255,255,0.1)"
+          stroke="var(--border)"
           vertical={false}
         />
         <XAxis
           dataKey="date"
           xAxisId="main"
           type="category"
-          tick={{ fill: "#6b7280", fontSize: 12 }}
-          axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
+          tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+          axisLine={{ stroke: "var(--border)" }}
           tickLine={false}
         />
         <XAxis
@@ -50,8 +49,8 @@ export function LiveStatsChart({ data }: {
           yAxisId="left"
           orientation="left"
           domain={['auto', 'auto']}
-          tick={{ fill: "#4ade80B3", fontSize: 12 }}
-          axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
+          tick={{ fill: "var(--chart-2)", fontSize: 12 }}
+          axisLine={{ stroke: "var(--border)" }}
           tickLine={false}
           tickFormatter={abbreviateNumber}
           hide={isMobile}
@@ -60,21 +59,21 @@ export function LiveStatsChart({ data }: {
           yAxisId="right"
           orientation="right"
           domain={['auto', 'auto']}
-          tick={{ fill: "#f59e0bB3", fontSize: 12 }}
-          axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
+          tick={{ fill: "var(--chart-1)", fontSize: 12 }}
+          axisLine={{ stroke: "var(--border)" }}
           tickLine={false}
           tickFormatter={abbreviateNumber}
           hide={isMobile}
         />
-        <ReferenceLine xAxisId="boring" x={1} yAxisId={"left"} strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" strokeWidth={1} />
+        <ReferenceLine xAxisId="boring" x={1} yAxisId={"left"} strokeDasharray="3 3" stroke="var(--border)" strokeWidth={1} />
         <Tooltip
           contentStyle={{
-            backgroundColor: "#1a1d21",
-            border: "1px solid rgba(255,255,255,0.1)",
+            backgroundColor: "var(--popover)",
+            border: "1px solid var(--border)",
             borderRadius: "8px",
-            color: "#fff",
+            color: "var(--popover-foreground)",
           }}
-          labelStyle={{ color: "#fff", fontWeight: "bold" }}
+          labelStyle={{ color: "var(--popover-foreground)", fontWeight: "bold" }}
           formatter={(value) => formatNumber(value as number)}
           separator=": "
         />
@@ -83,9 +82,9 @@ export function LiveStatsChart({ data }: {
           xAxisId="main"
           type="monotone"
           dataKey="bans"
-          stroke="#4ade80"
+          stroke="var(--chart-2)"
           strokeWidth={2}
-          dot={{ fill: "#4ade80", strokeWidth: 0, r: 4 }}
+          dot={{ fill: "var(--chart-2)", strokeWidth: 0, r: 4 }}
           activeDot={{ r: 6 }}
           isAnimationActive={false}
         />
@@ -94,10 +93,10 @@ export function LiveStatsChart({ data }: {
           xAxisId="main"
           type="monotone"
           dataKey="servers"
-          stroke="#f59e0b"
+          stroke="var(--chart-1)"
           strokeWidth={2}
           dot={{
-            fill: "#f59e0b",
+            fill: "var(--chart-1)",
             strokeWidth: 0,
             r: 4,
           }}

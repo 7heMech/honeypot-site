@@ -69,9 +69,9 @@ function RouteComponent() {
           Select Softban, Ban, or Disabled.{" "}
           <DocsHint label="[what's the difference?]">
             <div className="space-y-1.5">
-              <p><span className="font-medium text-white">Softban</span> — bans then immediately unbans to delete recent messages (user can rejoin).</p>
-              <p><span className="font-medium text-white">Ban</span> — permanent ban.</p>
-              <p><span className="font-medium text-white">Disabled</span> — turns the honeypot off completely.</p>
+              <p><span className="font-medium text-foreground">Softban</span> — bans then immediately unbans to delete recent messages (user can rejoin).</p>
+              <p><span className="font-medium text-foreground">Ban</span> — permanent ban.</p>
+              <p><span className="font-medium text-foreground">Disabled</span> — turns the honeypot off completely.</p>
             </div>
           </DocsHint>
         </DocsChecklistItem>

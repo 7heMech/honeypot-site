@@ -12,13 +12,13 @@ export type NodeVariant =
 const NODE_VARIANTS: Record<NodeVariant, string> = {
   amber: 'border-primary/30 bg-primary/[0.06] text-primary/85',
   'amber-dashed': 'border-dashed border-primary/30 bg-primary/[0.03] text-primary/85',
-  blue: 'border-blue-500/30 bg-blue-500/[0.06] text-blue-400/85',
+  blue: 'border-blue-500/30 bg-blue-500/[0.06] text-blue-700 dark:text-blue-400/85',
   gray: 'border-muted-foreground/40 bg-muted/25 text-foreground/90',
-  green: 'border-green-500/30 bg-green-500/[0.06] text-green-400/85',
-  'green-dashed': 'border-dashed border-green-500/30 bg-green-500/[0.03] text-green-400/85',
+  green: 'border-green-500/30 bg-green-500/[0.06] text-green-700 dark:text-green-400/85',
+  'green-dashed': 'border-dashed border-green-500/30 bg-green-500/[0.03] text-green-700 dark:text-green-400/85',
 }
 
-const LINE = 'stroke-muted-foreground/60'
+const LINE = 'stroke-muted-foreground/40'
 
 export interface FlowProps {
   id?: string
@@ -42,7 +42,7 @@ export function Flow({ id, title, compact = false, children, className }: FlowPr
     <section
       id={id}
       className={cn(
-        'w-full max-w-3xl scroll-mt-24 rounded-xl border border-border bg-[#12151a] p-4 text-foreground',
+        'w-full max-w-3xl scroll-mt-24 rounded-xl border border-border bg-card p-4 text-foreground',
         !compact && 'sm:p-6',
         className,
       )}
@@ -159,7 +159,7 @@ export function Parallel({ title, direction = 'row', children }: ParallelProps) 
   const items = React.Children.toArray(children)
 
   return (
-    <div className="rounded-lg border border-border bg-secondary/90 px-4 pb-4 pt-3">
+    <div className="rounded-lg border border-border bg-secondary/50 px-4 pb-4 pt-3">
       {title && (
         <div className="mb-3 text-xs font-medium text-muted-foreground">
           {title}
@@ -204,12 +204,12 @@ export function Split({ question, merge = true, children }: SplitProps) {
         </svg>
 
         {left.props.edge && (
-          <span className="absolute left-7 top-2.5 bg-[#12151a] px-1.5 text-[11px] text-muted-foreground">
+          <span className="absolute left-7 top-2.5 bg-card px-1.5 text-[11px] text-muted-foreground">
             {left.props.edge}
           </span>
         )}
         {right.props.edge && (
-          <span className="absolute right-7 top-2.5 bg-[#12151a] px-1.5 text-[11px] text-muted-foreground">
+          <span className="absolute right-7 top-2.5 bg-card px-1.5 text-[11px] text-muted-foreground">
             {right.props.edge}
           </span>
         )}
@@ -244,7 +244,7 @@ export function TrackColumn({ title, stretch = true, children }: TrackColumnProp
   return (
     <div
       className={cn(
-        'flex flex-1 flex-col items-center rounded-lg border border-border bg-secondary/60 px-3 pb-4 pt-3',
+        'flex flex-1 flex-col items-center rounded-lg border border-border bg-secondary/40 px-3 pb-4 pt-3',
         stretch && 'h-full',
       )}
     >
@@ -313,7 +313,7 @@ function DownArrow({ label, compact = false }: { label?: string; compact?: boole
         <line x1="8" y1="0" x2="8" y2={compact ? 22 : 36} />
       </svg>
       {label && (
-        <span className="absolute whitespace-nowrap bg-[#12151a] px-1.5 py-0.5 text-[11px] text-muted-foreground">
+        <span className="absolute whitespace-nowrap bg-card px-1.5 py-0.5 text-[11px] text-muted-foreground">
           {label}
         </span>
       )}
@@ -336,7 +336,7 @@ function RightArrow({ label, dashed = false }: { label?: string; dashed?: boolea
       {label && (
         <span
           className={cn(
-            'absolute bg-[#12151a] px-1.5 text-[11px] text-muted-foreground',
+            'absolute bg-card px-1.5 text-[11px] text-muted-foreground',
             dashed ? '-top-4 w-16 text-center leading-tight' : 'whitespace-nowrap',
           )}
         >

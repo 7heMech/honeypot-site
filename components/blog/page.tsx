@@ -1,6 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
-import { memo, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, type ReactNode, useEffect, useMemo, useState } from 'react'
 import {
   DocsBadge,
   DocsLink,
@@ -20,7 +19,7 @@ export function BlogIndexPage() {
       <section className="grid gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.75fr)] lg:items-start">
         <div>
           <DocsBadge tone="amber">Blog</DocsBadge>
-          <h1 className="mt-4 max-w-3xl text-4xl font-bold font-heading text-foreground sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 max-w-3xl text-4xl font-bold font-heading tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             Notes on building and running Honeypot.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
@@ -33,19 +32,18 @@ export function BlogIndexPage() {
               className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
             >
               Read featured post
-              <ArrowRight className="size-4" />
             </Link>
             <Link
               to="/docs"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface-hover"
             >
               Browse docs
             </Link>
           </div>
         </div>
 
-        <aside className="rounded-2xl border border-border bg-[#12151a] p-5 sm:p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+        <aside className="rounded-xl border border-border bg-card p-5 sm:p-6">
+          <p className="text-sm font-semibold text-foreground">
             Featured post
           </p>
           <Link
@@ -79,7 +77,7 @@ export function BlogIndexPage() {
           {blogPosts.map((post) => (
             <article
               key={post.slug}
-              className="flex h-full flex-col rounded-2xl border border-border bg-[#12151a] p-5"
+              className="flex h-full flex-col rounded-xl border border-border bg-card p-5"
             >
               <div className="flex items-center justify-between gap-3">
                 <DocsBadge tone={post.featured ? 'amber' : 'default'}>{post.category}</DocsBadge>
@@ -108,7 +106,6 @@ export function BlogIndexPage() {
 
 export function BlogPostLayout({ meta, children }: { meta: BlogPostMeta; children: ReactNode }) {
   const relatedPosts = blogPosts.filter((relatedPost) => relatedPost.slug !== meta.slug).slice(0, 2)
-  const articleBodyRef = useRef<HTMLDivElement | null>(null)
 
   return (
     <BlogShell>
@@ -117,7 +114,7 @@ export function BlogPostLayout({ meta, children }: { meta: BlogPostMeta; childre
           <Link to="/blog" className="text-sm font-medium text-primary transition-colors hover:text-primary/80">
             ← Back to blog
           </Link>
-          <h1 className="mt-4 max-w-4xl text-4xl font-bold font-heading text-foreground sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 max-w-4xl text-4xl font-bold font-heading tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             {meta.title}
           </h1>
           <p className="mt-3 text-sm text-muted-foreground">
@@ -142,12 +139,12 @@ export function BlogPostLayout({ meta, children }: { meta: BlogPostMeta; childre
           </p>
         </header>
 
-        <div className="grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
-          <div ref={articleBodyRef} className="min-w-0">
+        <div className="article-scope grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+          <div className="article-body min-w-0">
             {children}
           </div>
 
-          <TableOfContents sections={meta.sections} articleBodyRef={articleBodyRef} />
+          <TableOfContents sections={meta.sections} />
         </div>
 
         <section className="border-t border-border pt-8">
@@ -165,7 +162,7 @@ export function BlogPostLayout({ meta, children }: { meta: BlogPostMeta; childre
               <Link
                 key={relatedPost.slug}
                 to={relatedPost.path}
-                className="rounded-2xl border border-border bg-[#12151a] p-5 transition-colors hover:border-primary/20 hover:bg-white/5"
+                className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/20 hover:bg-surface-hover"
               >
                 <div className="flex items-center justify-between gap-3">
                   <DocsBadge tone="blue">{relatedPost.category}</DocsBadge>
@@ -196,7 +193,7 @@ function BlogShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+      <main id="main-content" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
         {children}
       </main>
       <Footer />
@@ -209,31 +206,36 @@ function flattenSections(sections: BlogPostMeta['sections']): BlogPostMeta['sect
 }
 
 function renderSectionLinks(sections: BlogPostMeta['sections'], activeSectionId: string, depth = 0): ReactNode {
-  return sections.flatMap((section) => {
+  return sections.map((section) => {
     const isActive = activeSectionId === section.id
-    const baseClasses = isActive
-      ? 'bg-primary/10 text-foreground ring-1 ring-primary/20'
-      : 'text-muted-foreground hover:bg-white/5 hover:text-foreground'
-
-    const children = section.children && section.children.length > 0
-      ? renderSectionLinks(section.children, activeSectionId, depth + 1)
-      : null
-
-    return [
+    const link = (
       <a
-        key={section.id}
         href={`#${section.id}`}
         aria-current={isActive ? 'page' : undefined}
-        className={`block rounded-lg px-3 py-2 text-sm transition-all ${baseClasses} ${depth > 0 ? 'ml-3 border-l border-border pl-4' : ''}`}
+        className={depth > 0
+          ? `block rounded-md px-2 py-1.5 text-[13px] leading-snug transition-colors ${isActive ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground hover:bg-surface-hover hover:text-foreground'}`
+          : `block rounded-lg px-3 py-2 text-sm transition-colors ${isActive ? 'bg-primary/10 font-medium text-primary' : 'font-medium text-foreground/75 hover:bg-surface-hover hover:text-foreground'}`}
       >
         {section.title}
-      </a>,
-      children,
-    ]
+      </a>
+    )
+
+    if (!section.children || section.children.length === 0) {
+      return <div key={section.id}>{link}</div>
+    }
+
+    return (
+      <div key={section.id}>
+        {link}
+        <div className="ml-5 space-y-0.5 border-l border-border py-0.5 pl-3">
+          {renderSectionLinks(section.children, activeSectionId, depth + 1)}
+        </div>
+      </div>
+    )
   })
 }
 
-const TableOfContents = memo(function TableOfContents({ sections, articleBodyRef }: { sections: BlogPostMeta['sections']; articleBodyRef: React.RefObject<HTMLDivElement | null> }) {
+const TableOfContents = memo(function TableOfContents({ sections }: { sections: BlogPostMeta['sections'] }) {
   const [activeSectionId, setActiveSectionId] = useState(sections[0]?.id ?? '')
   const sectionIds = useMemo(() => flattenSections(sections).map((s) => s.id), [sections])
 
@@ -258,17 +260,19 @@ const TableOfContents = memo(function TableOfContents({ sections, articleBodyRef
 
   return (
     <aside className="hidden space-y-4 lg:block lg:self-start lg:sticky lg:top-24 ">
-      <div className="rounded-2xl border border-border bg-[#12151a] shadow-[0_1px_0_rgba(255,255,255,0.02)] max-h-[calc(100vh-8rem)] overflow-auto">
-        <div className="sticky top-0 bg-[#12151a] p-4 -mb-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground ">
+      <div className="rounded-xl border border-border bg-card max-h-[calc(100vh-8rem)] overflow-auto">
+        <div className="sticky top-0 bg-card p-4 -mb-2">
+          <p className="text-sm font-semibold text-foreground ">
             On this page
           </p>
-          <ScrollProgress articleBodyRef={articleBodyRef} />
+          <div className="mt-3 h-1 overflow-hidden rounded-full bg-border/80" aria-hidden="true">
+            <div className="toc-progress h-full origin-left rounded-full bg-primary" />
+          </div>
         </div>
         <nav className="mt-3 space-y-0.5 px-4">
           {renderSectionLinks(sections, activeSectionId)}
         </nav>
-        <div className="pt-2 bottom-0 sticky bg-[#12151a] p-4 ">
+        <div className="pt-2 bottom-0 sticky bg-card p-4 ">
           <Link
             to="/blog"
             className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
@@ -278,40 +282,5 @@ const TableOfContents = memo(function TableOfContents({ sections, articleBodyRef
         </div>
       </div>
     </aside>
-  )
-})
-
-const ScrollProgress = memo(function ScrollProgress({ articleBodyRef }: { articleBodyRef: React.RefObject<HTMLDivElement | null> }) {
-  const [progress, setProgress] = useState(0)
-
-  useEffect(() => {
-    const update = () => {
-      const el = articleBodyRef.current
-      if (!el) return
-
-      const rect = el.getBoundingClientRect()
-      const top = window.scrollY + rect.top
-      const bottom = top + rect.height
-      const scrollEnd = Math.max(bottom - window.innerHeight, top + 1)
-      const p = (window.scrollY - top) / (scrollEnd - top)
-      setProgress(Math.min(1, Math.max(0, p)))
-    }
-
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [articleBodyRef])
-
-  return (
-    <div className="mt-3 h-1 overflow-hidden rounded-full bg-border/80">
-      <div
-        className="h-full rounded-full bg-primary transition-[width] duration-15"
-        style={{ width: `${Math.max(4, progress * 100)}%` }}
-      />
-    </div>
   )
 })

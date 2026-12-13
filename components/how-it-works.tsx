@@ -5,36 +5,36 @@ const steps = [
     icon: Bot,
     title: "Bot Joins",
     description: "Invite Honeypot to your server.",
-    color: "text-primary",
-    bgColor: "bg-[#12151a]",
+    color: "text-amber-600 dark:text-amber-400",
+    bgColor: "bg-card",
   },
   {
     icon: Hash,
     title: "Honeypot Channel",
     description: "A #honeypot channel is created (or you set it up).",
-    color: "text-foreground",
-    bgColor: "bg-[#12151a]",
+    color: "text-sky-600 dark:text-sky-400",
+    bgColor: "bg-card",
   },
   {
     icon: Bug,
     title: "Spammer Bites",
     description: "Spammers post in the channel thinking it's safe.",
-    color: "text-red-400",
-    bgColor: "bg-[#12151a]",
+    color: "text-red-600 dark:text-red-400",
+    bgColor: "bg-card",
   },
   {
     icon: CheckCircle,
     title: "Instant Action",
     description: "Honeypot bans/kicks the user and deletes their messages.",
-    color: "text-green-400",
-    bgColor: "bg-[#12151a]",
+    color: "text-emerald-600 dark:text-emerald-400",
+    bgColor: "bg-card",
   },
   {
     icon: FileText,
     title: "Logged",
     description: "The action is logged to your chosen admin channel.",
-    color: "text-blue-400",
-    bgColor: "bg-[#12151a]",
+    color: "text-violet-600 dark:text-violet-400",
+    bgColor: "bg-card",
   },
 ];
 
@@ -42,7 +42,7 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" className="py-16 md:py-24">
       <div className="container mx-auto px-4">
-        <h2 className="mb-12 text-center text-3xl font-bold text-foreground md:text-4xl">
+        <h2 className="mb-12 text-center font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
           How It Works
         </h2>
         <div className="flex max-sm:flex-wrap items-start justify-center gap-y-10 gap-x-4 md:gap-x-8 md:overflow-x-auto">

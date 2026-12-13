@@ -1,5 +1,5 @@
 "use client"
-import { Users, Clock, Star, ShieldAlert, ArrowUpRight, ArrowDownRight, CodeXml } from "lucide-react";
+import { Users, Clock, ShieldAlert, ArrowUpRight, ArrowDownRight, CodeXml } from "lucide-react";
 
 import { useStats } from "@/components/stats-context";
 import { STAT_FALLBACKS } from "@/lib/stats-format";
@@ -107,7 +107,7 @@ export function StatsBar() {
         value: null,
         display: "100%",
         label: "Open Source",
-        color: "text-green-500",
+        color: "text-green-600 dark:text-green-500",
         href: GITHUB_REPO_URL,
         cta: "View on GitHub",
         external: true,
@@ -116,7 +116,7 @@ export function StatsBar() {
         icon: Clock,
         value: null,
         label: "Always Online",
-        color: "text-blue-400",
+        color: "text-blue-600 dark:text-blue-400",
         display: "24/7",
         href: DISCORD_INVITE_URL_,
         cta: "Join support server",
@@ -127,7 +127,7 @@ export function StatsBar() {
   return (
     <section className="py-8">
       <div className="container mx-auto px-4">
-        <div className="rounded-xl border border-border bg-[#12151a] py-6">
+        <div className="rounded-xl border border-border bg-card py-6">
           <div className="grid grid-cols-2 gap-8 px-6 md:grid-cols-4 md:gap-4">
             {displayStats.map((stat, index) => (
               <div
