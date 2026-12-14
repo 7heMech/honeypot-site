@@ -123,7 +123,7 @@ export function Hero() {
               <HeroPot width={280} height={280} imgClassName="relative drop-shadow-2xl" />
 
               {/* Spammer card */}
-              <div className="absolute -right-8 -top-4 rounded-lg border border-border bg-card p-3 shadow-xl md:-right-50 max-xl:hidden">
+              <div className="hero-card hero-card-spammer absolute -right-8 -top-4 rounded-lg border border-border bg-card p-3 shadow-xl md:-right-50 max-xl:hidden">
                 <div className="flex items-center gap-2">
                   <div className="flex size-8 items-center justify-center rounded-full bg-surface-hover text-lg">
                     🤖
@@ -149,7 +149,7 @@ export function Hero() {
               </div>
 
               {/* Honeypot response */}
-              <div className="absolute -right-4 top-26 rounded-lg border border-border bg-card p-3 ps-4 shadow-xl md:-right-46 max-xl:hidden">
+              <div className="hero-card hero-card-ban absolute -right-4 top-26 rounded-lg border border-border bg-card p-3 ps-4 shadow-xl md:-right-46 max-xl:hidden">
                 <div className="flex items-start gap-2">
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2">
@@ -171,7 +171,7 @@ export function Hero() {
               </div>
 
               {/* Channel card */}
-              <div className="absolute -right-4 -bottom-4 rounded-lg border border-border bg-card p-2 px-2.5 shadow-xl md:-right-30 max-xl:hidden">
+              <div className="hero-card absolute -right-4 -bottom-4 rounded-lg border border-border bg-card p-2 px-2.5 shadow-xl md:-right-30 max-xl:hidden">
                 <div className="flex items-center gap-2">
                   <div>
                     <span className="flex text-sm font-medium text-foreground">
