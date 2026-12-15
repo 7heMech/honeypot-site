@@ -1,14 +1,18 @@
 import { Link } from '@tanstack/react-router'
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, Hash, X, Check, ChevronDown } from "lucide-react";
+import { ShieldCheck, ChevronDown, Play, ArrowLeftRight } from "lucide-react";
 import { ButtonGroup } from "./ui/button-group";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { DISCORD_BOT_INVITE_URL, DISCORD_INVITE_URL_, GITHUB_REPO_URL } from "@/lib/constants";
 import { DiscordIcon } from "@/components/icons";
 import { HeroPot } from "@/components/hero-pot";
+import { HeroMock } from "@/components/hero-mock";
 
 
 export function Hero() {
+  const flipSwitchClass =
+    "cursor-pointer items-center gap-1.5 rounded-full border border-foreground/25 bg-surface-hover px-3 py-1.5 text-sm font-semibold text-foreground shadow-lg transition hover:opacity-90 active:scale-95";
+
   return (
     <section className="relative overflow-hidden py-16 md:py-24">
       <div className="container mx-auto px-4">
@@ -113,78 +117,42 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right: the pot, with the three moments that matter around it */}
-          <div className="relative flex items-center justify-center col-span-2 max-sm:hidden lg:col-span-1 xl:me-20">
+          {/* Right: the flippable hero visual (pot / mockup) */}
+          <div className="relative flex items-center justify-center col-span-2 max-sm:hidden lg:col-span-1">
             <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-              <div className="size-100 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--primary)_26%,transparent),transparent_70%)] dark:bg-[radial-gradient(circle,color-mix(in_oklch,var(--primary)_14%,transparent),transparent_68%)]" />
+              <div className="size-72 rounded-full opacity-60 sm:size-80 sm:opacity-75 lg:size-100 lg:opacity-100 bg-[radial-gradient(circle,color-mix(in_oklch,var(--primary)_26%,transparent),transparent_70%)] dark:bg-[radial-gradient(circle,color-mix(in_oklch,var(--primary)_14%,transparent),transparent_68%)]" />
             </div>
 
-            <div className="relative z-10">
-              <HeroPot width={280} height={280} imgClassName="relative drop-shadow-2xl" />
-
-              {/* Spammer card */}
-              <div className="hero-card hero-card-spammer absolute -right-8 -top-4 rounded-lg border border-border bg-card p-3 shadow-xl md:-right-50 max-xl:hidden">
-                <div className="flex items-center gap-2">
-                  <div className="flex size-8 items-center justify-center rounded-full bg-surface-hover text-lg">
-                    🤖
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1">
-                      <span className="text-sm font-medium text-foreground">
-                        <span className="sr-only">{"Compromised Account "}</span>
-                        Spammer
-                      </span>
-                      <span className="text-xs text-muted-foreground">#1337</span>
-                    </div>
-                    <p className="text-xs leading-snug text-muted-foreground">
-                      Get some free crypto
-                      <br />
-                      from MrBeast! $$
-                    </p>
-                  </div>
-                  <div className="ml-2 flex size-5 items-center justify-center rounded-full bg-red-500">
-                    <X className="size-3 text-white" />
+            {/* Flippable hero visual (xl only): simple big pot in front,
+                channel mockup on the back — toggled by the floating
+                Example button, pure CSS checkbox flip (globals.css) */}
+            <input
+              id="hero-demo-flip"
+              type="checkbox"
+              aria-label="Show example"
+              className="hero-demo-toggle sr-only"
+            />
+            <div className="hero-flip-scene relative w-full xl:-my-15 xl:h-[25.75rem] xl:max-w-md">
+              <div className="hero-flip-inner">
+                <div className="hero-flip-face hero-flip-front flex items-center justify-center xl:absolute xl:inset-0">
+                  <div className="relative">
+                    <HeroPot width={280} height={280} imgClassName="relative drop-shadow-2xl" />
+                    <label
+                      htmlFor="hero-demo-flip"
+                      className={`absolute -top-3 -right-12 z-10 hidden xl:inline-flex ${flipSwitchClass}`}
+                    >
+                      <Play className="size-3.5" /> Show Demo
+                    </label>
                   </div>
                 </div>
-              </div>
-
-              {/* Honeypot response */}
-              <div className="hero-card hero-card-ban absolute -right-4 top-26 rounded-lg border border-border bg-card p-3 ps-4 shadow-xl md:-right-46 max-xl:hidden">
-                <div className="flex items-start gap-2">
-                  <div className="flex flex-col gap-1">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-foreground">Honeypot</span>
-                      <span className="flex items-center rounded bg-[#5865f2] px-1 py-px text-[10px] font-medium text-white">
-                        <Check className="mr-1 size-3 self-center" /> APP
-                      </span>
-                    </div>
-                    <p className="text-xs leading-snug text-muted-foreground">
-                      User banned and
-                      <br />
-                      messages deleted.
-                    </p>
-                  </div>
-                  <div className="ml-2 flex size-5 items-center justify-center rounded-full bg-green-500 my-auto">
-                    <Check className="size-3 text-white" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Channel card */}
-              <div className="hero-card absolute -right-4 -bottom-4 rounded-lg border border-border bg-card p-2 px-2.5 shadow-xl md:-right-30 max-xl:hidden">
-                <div className="flex items-center gap-2">
-                  <div>
-                    <span className="flex text-sm font-medium text-foreground">
-                      <Hash className="mr-2 size-4 self-center text-primary" />
-                      honeypot
-                    </span>
-                    <p className="flex text-xs leading-snug text-muted-foreground">
-                      <span className="mr-3 size-3" />
-                      {"Don't send messages"}
-                      <br />
-                      in this channel.
-                    </p>
-                  </div>
+                <div className="hero-flip-face hero-flip-back hidden items-center justify-center max-xl:hidden xl:absolute xl:inset-0 xl:flex">
+                  <HeroMock />
+                  <label
+                    htmlFor="hero-demo-flip"
+                    className={`absolute -top-3 -right-3 z-30 inline-flex ${flipSwitchClass}`}
+                  >
+                    <ArrowLeftRight className="size-3.5" /> Show Pot
+                  </label>
                 </div>
               </div>
             </div>

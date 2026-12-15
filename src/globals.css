@@ -421,34 +421,313 @@
   animation: honey-drop 0.8s cubic-bezier(0.17, 0.67, 0.4, 1) forwards;
 }
 
-/* Hero cards around the pot: a one-shot fade-down-in told in CSS only.
-   All three cards share one keyframe; the sequence (#honeypot channel,
-   then the spammer's message, then the ban) is just staggered delays.
-   `backwards` keeps not-yet-started cards hidden, and the end state is
-   the cards' natural styling, so they simply stay up. */
-@keyframes hero-card-in {
-  from { opacity: 0; transform: translateY(-14px) scale(0.97); }
+/* #honeypot channel mockup, pure CSS. Spam arrives ~1.35s; at 1.7s a red
+   line draws through it as Honeypot's ban log appears below; both stay.
+   Replay = press-and-release reset (below); counter in hero-mock.tsx. */
+@keyframes hero-mock-spammer {
+  0% { opacity: 0; transform: translateY(8px); }
+  21%, 82% { opacity: 1; transform: none; }
+  100% { opacity: 0.55; transform: none; }
+}
+
+@keyframes hero-mock-strike-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes hero-mock-ban {
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
 
-.hero-card {
-  animation: hero-card-in 0.6s ease-out backwards;
-  animation-delay: 0.7s;
+/* Animations only run while flipped to the example face (ancestor
+   flip checkbox), so the sequence doesn't play unseen behind the pot. */
+.hero-mock-spammer {
+  opacity: 0;
 }
 
-.hero-card-spammer {
-  animation-delay: 1.3s;
+.hero-demo-toggle:checked ~ .hero-flip-scene .hero-mock-events .hero-mock-spammer {
+  animation: hero-mock-spammer 0.8s ease-out 1.15s both;
 }
 
-.hero-card-ban {
-  animation-delay: 1.9s;
+.hero-mock-strike-line {
+  position: relative;
+}
+
+.hero-mock-strike-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 55%;
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+  background: #ef4444;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.hero-demo-toggle:checked ~ .hero-flip-scene .hero-mock-events .hero-mock-strike-line::after {
+  animation: hero-mock-strike-line 0.25s ease-out 1.7s both;
+}
+
+.hero-mock-ban {
+  opacity: 0;
+}
+
+.hero-demo-toggle:checked ~ .hero-flip-scene .hero-mock-events .hero-mock-ban {
+  animation: hero-mock-ban 0.35s ease-out 1.7s both;
+}
+
+/* Manual replays (run > 0, .hero-mock-fast remount) skip the switch
+   delays: spam starts almost immediately and the ban lands at ~1.2s
+   instead of ~2s. The patient delays above are only for the first
+   play-through when flipping to the example. */
+.hero-demo-toggle:checked ~ .hero-flip-scene .hero-mock-fast .hero-mock-spammer {
+  animation-delay: 0.15s;
+}
+
+.hero-demo-toggle:checked ~ .hero-flip-scene .hero-mock-fast .hero-mock-strike-line::after {
+  animation-delay: 0.85s;
+}
+
+.hero-demo-toggle:checked ~ .hero-flip-scene .hero-mock-fast .hero-mock-ban {
+  animation-delay: 0.85s;
+}
+
+.hero-mock-replay-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Thumbnail expand, pure CSS: the thumbnail is a styled checkbox
+   (native keyboard toggle, press-down feedback via :active). Its clone
+   overlay is the next sibling, so :checked reveals it over the whole
+   mockup box — the original thumbnail never moves or leaves layout.
+   (No ripple: pure-CSS ripples only run while :active, get cut off on
+   click-release, and can't track the click point.) */
+.hero-mock-thumb-toggle {
+  appearance: none;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  margin: 0;
+  border-radius: 8px;
+  cursor: zoom-in;
+  background-image: url("/honeypot.svg");
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.15s ease;
+}
+
+.hero-mock-thumb-toggle:active {
+  transform: scale(0.9);
+}
+
+.hero-mock-thumb-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.hero-mock-thumb-clone {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: block;
+  cursor: zoom-out;
+  pointer-events: none;
+}
+
+/* Only the backdrop fades. The icon never changes opacity (Discord
+   doesn't fade enlarged images in either): when closed it merely sits
+   exactly over the real thumbnail, then travels/grows to the centre. */
+.hero-mock-thumb-backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklch, var(--background) 70%, transparent);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* The icon is a separate element: it starts exactly over the real
+   thumbnail (56px, top-right of the embed) and, when checked,
+   travels to the centre while growing to a capped 176px. */
+.hero-mock-thumb-icon {
+  position: absolute;
+  /* Exactly over the real thumbnail: 95px from the top of the box
+     (border + header + body/name-row spacing + embed padding),
+     28px from the right edge (borders + both paddings) */
+  left: calc(100% - 5.25rem);
+  top: 5.9375rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  transition: left 0.35s ease-out, top 0.35s ease-out, width 0.35s ease-out, height 0.35s ease-out,
+    transform 0.35s ease-out;
+}
+
+.hero-mock-thumb-clone img {
+  transition: transform 0.15s ease;
+}
+
+.hero-mock-thumb-clone:active img {
+  transform: scale(0.97);
+}
+
+.hero-mock-thumb-toggle:checked ~ .hero-mock-thumb-clone {
+  pointer-events: auto;
+}
+
+/* While expanded, the thumbnail's own focus ring is underneath the
+   clone — surface the same focus as an inset ring on the clone. */
+.hero-mock-thumb-toggle:focus-visible ~ .hero-mock-thumb-clone {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.hero-mock-thumb-toggle:checked ~ .hero-mock-thumb-clone .hero-mock-thumb-backdrop {
+  opacity: 1;
+}
+
+.hero-mock-thumb-toggle:checked ~ .hero-mock-thumb-clone .hero-mock-thumb-icon {
+  left: 50%;
+  top: 50%;
+  width: 11rem;
+  height: 11rem;
+  transform: translate(-50%, -50%);
+}
+
+/* Hero flip (xl only): pot on the front face, channel mockup on the
+   back, swapped by a visually-hidden checkbox + floating labels.
+   Pure CSS — no JS state involved in the flip itself. */
+.hero-flip-scene {
+  perspective: 1200px;
+}
+
+/* The scene only claims the pot's height (280px) in normal use — the
+   extra height for the mockup is only taken while flipped to it, so
+   the stats/content below don't sit pushed down by empty space. */
+@media (min-width: 1280px) {
+  .hero-flip-scene {
+    height: 17.5rem;
+    transition: height 0.3s cubic-bezier(0.42, 0, 0.58, 1);
+  }
+
+  .hero-demo-toggle:checked ~ .hero-flip-scene {
+    height: 25.75rem;
+  }
+
+  /* Flip state only applies at xl, where both faces exist: below xl
+     the back face is display:none, so a still-checked toggle must not
+     rotate/hide the front pot — resizing back up restores the demo. */
+  .hero-demo-toggle:checked ~ .hero-flip-scene .hero-flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .hero-demo-toggle:checked ~ .hero-flip-scene .hero-flip-front {
+    visibility: hidden;
+    transition: visibility 0s 0.15s;
+  }
+
+  .hero-demo-toggle:checked ~ .hero-flip-scene .hero-flip-back {
+    visibility: visible;
+  }
+}
+
+.hero-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.hero-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Belt-and-braces alongside backface-visibility (which some engines
+   defeat by flattening): faces swap visibility at the flip midpoint,
+   so a mirrored front face can never show through after the flip. */
+.hero-flip-back {
+  transform: rotateY(180deg);
+  visibility: hidden;
+  transition: visibility 0s 0.15s;
+}
+
+/* Symmetric on the way back: without a base visibility transition the
+   front face (and its Show Demo pill) pops visible at flip-start
+   instead of appearing at the midpoint like the back face does. */
+.hero-flip-front {
+  transition: visibility 0s 0.15s;
+}
+
+/* Show Demo entrance: fades/slides down once on initial page load.
+   `backwards` only (no forwards fill) and attached to the label, so
+   flipping away and back (a visibility toggle) never re-runs it. */
+@keyframes hero-demo-btn-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-flip-front label {
+  animation: hero-demo-btn-in 0.5s ease-out 0.6s backwards;
+}
+
+/* The flip input is sr-only (its own focus ring is clipped away), so
+   surface its keyboard focus on the visible Example label instead. */
+.hero-demo-toggle:focus-visible ~ .hero-flip-scene .hero-flip-front label {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Kicks-button click celebration: a tiny honey-drop burst from the
+   click point. Purely cosmetic — the count never moves on click. */
+@keyframes hero-mock-particle {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% {
+    transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -20px))) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.hero-mock-particle {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--primary);
+  pointer-events: none;
+  animation: hero-mock-particle 0.7s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-card {
+  .hero-mock-spammer {
+    animation: none !important;
+    opacity: 0.55 !important;
+  }
+  .hero-mock-strike-line::after {
+    animation: none !important;
+    transform: scaleX(1) !important;
+  }
+  .hero-mock-ban {
     animation: none !important;
     opacity: 1 !important;
-    transform: none !important;
+  }
+  .hero-mock-particle {
+    display: none !important;
+  }
+  .hero-flip-front label {
+    animation: none !important;
+  }
+  /* The global reduced-motion rule collapses transition durations but
+     not delays — without this the flip swaps faces in two staggered
+     pops instead of one instant replace. */
+  .hero-flip-inner,
+  .hero-flip-scene,
+  .hero-flip-front,
+  .hero-flip-back {
+    transition-delay: 0s !important;
   }
 }
 

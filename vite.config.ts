@@ -42,7 +42,7 @@ export default defineConfig({
         routesDirectory: 'app', // Defaults to "routes", relative to srcDirectory
       },
     }),
-    viteReact(),
+    viteReact({ compiler: true }),
     // i set this env var in cf pages builder
     !process.env.BUN_VERSION && nitro({ preset: "node", sourcemap: true }),
   ],

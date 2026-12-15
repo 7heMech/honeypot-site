@@ -46,7 +46,7 @@ export const Route = createRootRoute({
         rel: 'icon',
         type: 'image/x-icon',
         href: '/favicon.ico',
-        sizes: "any"
+        sizes: "32x32" // it is actually 256x256, but we don't want browsers to load it
       },
       {
         rel: 'icon',
@@ -58,6 +58,7 @@ export const Route = createRootRoute({
         rel: 'icon',
         type: 'image/svg+xml',
         href: '/honeypot.svg',
+        sizes: "512x512" // it is any size, but we need to make browsers think its the best
       },
       {
         rel: 'apple-touch-icon',
