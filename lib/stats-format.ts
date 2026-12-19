@@ -11,10 +11,10 @@ export function abbreviateNumber(n: number): string {
 export const formatStat = formatNumber;
 
 export const STAT_FALLBACKS = {
-  guilds: "260k+",
+  guilds: "270k+",
   moderations: "2.1M+",
   members: "250M+",
-  last7dModerations: "100k+",
+  last7dModerations: "90k+",
   last7dEngagedGuilds: "20k+",
   githubStars: "375+",
 } as const;
