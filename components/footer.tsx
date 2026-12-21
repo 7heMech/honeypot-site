@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router'
+import { Link, useMatchRoute } from '@tanstack/react-router'
 import { Button } from "@/components/ui/button";
 import { DiscordIcon } from "@/components/icons";
 import { HeartButton } from "@/components/heart-button";
@@ -21,6 +21,9 @@ const legalLinks = [
 const otherLinks = BOT_LISTING_LINKS;
 
 export function Footer() {
+  const matchRoute = useMatchRoute()
+  const isRecoveryGuide = matchRoute({ to: '/blog/discord-account-hacked-recovery' })
+
   return (
     <footer className="border-t border-border py-12">
       <div className="container mx-auto px-4">
@@ -116,26 +119,49 @@ export function Footer() {
 
           {/* Stay Updated */}
           <div className="col-span-2 sm:col-span-1">
-            <h4 className="mb-4 text-sm font-semibold text-foreground">
-              Stay Updated
-            </h4>
-            <p className="mb-4 text-sm text-muted-foreground">
-              Join our support server for updates, announcements, and help.
-            </p>
-            <Button
-              variant="outline"
-              size="sm"
-              asChild
-              className="border-border bg-card text-foreground hover:bg-surface-hover hover:text-foreground"
-            >
-              <a
-                href={DISCORD_INVITE_URL_}
-                target="_blank"
-              >
-                <DiscordIcon className="mr-2 size-4" />
-                Join Discord
-              </a>
-            </Button>
+            {isRecoveryGuide ? (
+              <>
+                <h4 className="mb-4 text-sm font-semibold text-foreground">
+                  We can&apos;t unban you
+                </h4>
+                <p className="mb-4 text-sm text-muted-foreground">
+                  Honeypot bans come from the server you posted in. <strong className="font-semibold">Contact that server&apos;s moderators</strong>, not our support server.
+                </p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  asChild
+                  className="border-border bg-card text-foreground hover:bg-surface-hover hover:text-foreground"
+                >
+                  <Link to="/docs/faq" hash="can-you-unban-me">
+                    Read the FAQ
+                  </Link>
+                </Button>
+              </>
+            ) : (
+              <>
+                <h4 className="mb-4 text-sm font-semibold text-foreground">
+                  Stay Updated
+                </h4>
+                <p className="mb-4 text-sm text-muted-foreground">
+                  Join our support server for updates, announcements, and help.
+                </p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  asChild
+                  className="border-border bg-card text-foreground hover:bg-surface-hover hover:text-foreground"
+                >
+                  <a
+                    href={DISCORD_INVITE_URL_}
+                    target="_blank"
+                  >
+                    <DiscordIcon className="mr-2 size-4" />
+                    Join Discord
+                  </a>
+                </Button>
+              </>
+            )}
           </div>
         </div>
 
