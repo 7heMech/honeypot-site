@@ -12,9 +12,9 @@ export const formatStat = formatNumber;
 
 export const STAT_FALLBACKS = {
   guilds: "270k+",
-  moderations: "2.1M+",
+  moderations: "2.2M+",
   members: "250M+",
-  last7dModerations: "90k+",
+  last7dModerations: "70k+",
   last7dEngagedGuilds: "20k+",
   githubStars: "375+",
 } as const;
