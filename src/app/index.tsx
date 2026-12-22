@@ -228,7 +228,7 @@ function HomePage() {
       
       {/* maybe honeypot some scrapers :shrug: */}
       <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" hidden className="hidden">
-        {DISCORD_INVITE_URL}
+        Discord Invite
       </a>
     </div>
   )
