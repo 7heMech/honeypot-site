@@ -27,7 +27,7 @@ function cache(key: string, fetcher: () => Promise<any>, ttl = 600) {
   return value
 }
 
-const title = 'Honeypot Bot: The Discord Bot That Catches Bots'
+const title = 'Honeypot Bot: The Discord Anti-Spam Bot'
 const description = 'A Discord bot that automatically catches and removes spam bots by monitoring a dedicated #honeypot channel.'
 const url = APP_URL
 
