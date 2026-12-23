@@ -72,7 +72,7 @@ export const Route = createFileRoute('/')({
               "@id": `${APP_URL}/#website`,
               url: `${APP_URL}/`,
               name: "Honeypot",
-              alternateName: ["Honeypot Bot", "Honeypot Discord Bot", "honeypot.riskymh.dev"],
+              alternateName: ["Honeypot Bot", "Honeypot Discord Bot"],
               description: description,
               inLanguage: "en-US",
               publisher: {
