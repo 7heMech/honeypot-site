@@ -27,6 +27,7 @@ export function Hero() {
             </div>
 
             <h1 className="text-5xl font-heading font-bold tracking-tight text-foreground md:text-6xl max-sm:text-center">
+              <span className="mb-3 block text-xl tracking-normal text-muted-foreground md:text-2xl">Honeypot Bot</span>{" "}
               The bot that
               <br />
               <span className="text-primary">catches bots.</span>

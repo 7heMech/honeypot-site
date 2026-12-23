@@ -17,7 +17,7 @@ export const Route = createRootRoute({
         name: 'viewport',
         content: 'width=device-width, initial-scale=1',
       },
-      { title: 'Honeypot: The Discord Bot That Catches Bots' },
+      { title: 'Honeypot Bot: The Discord Bot That Catches Bots' },
       {
         name: 'description',
         content:
