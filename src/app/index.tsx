@@ -54,7 +54,6 @@ export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
       ...head.meta,
-      { name: 'og:type', content: 'website' },
       { name: 'keywords', content: 'discord bot, spam protection, anti-spam, moderation bot, honeypot' },
       { name: 'robots', content: 'index, follow, max-image-preview:large' },
     ],
@@ -73,22 +72,22 @@ export const Route = createFileRoute('/')({
               "@id": `${APP_URL}/#website`,
               url: `${APP_URL}/`,
               name: "Honeypot",
-              alternateName: ["Honeypot Bot", "Honeypot Discord Bot"],
+              alternateName: ["Honeypot Bot", "Honeypot Discord Bot", "honeypot.riskymh.dev"],
               description: description,
               inLanguage: "en-US",
               publisher: {
-                "@id": `${APP_URL}/#organization`
+                "@id": `${OWNER_URL}/#person`
               },
               mainEntity: {
                 "@id": `${APP_URL}/#app`
               }
             },
             {
-              "@type": "Organization",
-              "@id": `${APP_URL}/#organization`,
+              "@type": "Person",
+              "@id": `${OWNER_URL}/#person`,
               name: "RiskyMH",
               url: OWNER_URL,
-              logo: {
+              image: {
                 "@type": "ImageObject",
                 url: `${OWNER_URL}/fire_anim.png`
               },
@@ -119,7 +118,7 @@ export const Route = createFileRoute('/')({
                 priceCurrency: "USD"
               },
               publisher: {
-                "@id": `${APP_URL}/#organization`
+                "@id": `${OWNER_URL}/#person`
               },
               potentialAction: {
                 "@type": "ViewAction",
